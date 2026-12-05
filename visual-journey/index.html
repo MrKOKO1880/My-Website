@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Journey — Crusoe Zhao</title>
+<link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav__logo" href="../"><i>Crusoe</i></a>
+    <div class="nav__links">
+      <a href="../ideation/">Ideation</a>
+      <a href="../visual-journey/" aria-current="page">Visual Journey</a>
+      <a href="../project/">Project</a>
+      <a href="../presentation/">Presentation</a>
+    </div>
+    <a class="nav__cta" href="../contact/">let’s talk ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">( 02 — visual journey )</div>
+    <h1>Four sessions, <em>one chase.</em></h1>
+    <p class="lede">The build of <em>Run, little one!</em> recorded the week it happened: what moved forward, what broke, and what I tried next. Dates are session dates; versions are the build I handed myself at the end of each one.</p>
+    <dl class="meta">
+      <div><dt>sessions</dt><dd>4 logged</dd></div>
+      <div><dt>progress</dt><dd>82% of the slice</dd></div>
+      <div><dt>engine</dt><dd>Unreal Engine 5 · Blueprint</dd></div>
+      <div><dt>last build</dt><dd>v0.4 — 2026.11.17</dd></div>
+    </dl>
+  </header>
+
+  <section class="chapter" style="border-top:none;padding-top:0">
+    <div class="chapter__head">
+      <div class="eyebrow">the six fields</div>
+      <div class="prose">
+        <p>Every session keeps the same six fields — date, development progress, what I did, to-do, existing problems, possible solution. The format matters more than the prose: it makes a bad week visible instead of describable.</p>
+      </div>
+    </div>
+    <div class="sessions" id="sessions"></div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Three finished pieces, <em>one page.</em></h2>
+    <a class="mail" href="../project/">See the project index ↗</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h4>menu</h4>
+        <a href="../ideation/">Ideation</a>
+        <a href="../visual-journey/">Visual Journey</a>
+        <a href="../project/">Project</a>
+        <a href="../presentation/">Presentation</a>
+      </div>
+      <div>
+        <h4>elsewhere</h4>
+        <a href="https://github.com/MrKOKO1880" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:zyk1880@gmail.com">Email</a>
+      </div>
+      <div>
+        <h4>studio</h4>
+        <a href="../contact/">Contact</a>
+        <a href="../">Home</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Crusoe Zhao</span>
+      <span>Zhuhai, CN · 22.27° N</span>
+      <a href="#top" style="text-decoration:none">back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SESSIONS = [
+  {
+    date: "2026.10.18",
+    title: "An endless floor with a runner on it",
+    build: "v0.1 · foundation",
+    progress: 20,
+    status: "done",
+    milestone: "Core loop proof of concept. The project can be played, badly.",
+    state: "Base scene done · continuous run done · floor spawn and recycle done · camera placed · obstacles, jump, roll, dodge and coins not started.",
+    did: [
+      "Asked the AI to walk me through how an endless runner actually works, because the loop is trivial to describe and fiddly to build in a real engine.",
+      "Built a base scene, forward motion welded to the third-person character so the player only steers.",
+      "Floor segments spawn ahead of the player and are destroyed behind them; camera stays low and slightly behind the shoulder.",
+      "Floor logic lives in one Blueprint, with the plank mesh as the repeating unit. Getting the destroy distance wrong was the first bug: segments vanished while still on screen."
+    ],
+    assets: ["Floor_BP — spawn, recycle, destroy", "Road1_SM — the repeating floor mesh", "BP_ThirdPersonCharacter — run input"],
+    todo: ["Jump", "Roll", "Left and right dodge", "Obstacle collision", "Coin collection"],
+    problems: [
+      "The character only runs. One dimension of movement, no evasion.",
+      "Camera framing read as a walk, not a chase: too high, too slow.",
+      "Floor segments were destroyed too early and popped out on screen."
+    ],
+    solution: "Stop hand-keying anything. The engine template ships a mannequin with motion assets; drive those from the character Blueprint with Timeline curves instead of authoring animation from scratch. For framing, drop the camera height and add a small lag so speed reads as speed.",
+    shots: [
+      { src: "../media/journey/s1-a-floor-bp.webp", cap: "Floor_BP — one Blueprint owns spawn, recycle and destroy. Mesh, collision and camera live in the same graph." },
+      { src: "../media/journey/s1-b-spawn.webp", cap: "Event Add New Floor → set the new segment's transform, shuffle the lane pattern, hand the class to the spawner." }
+    ]
+  },
+  {
+    date: "2026.11.02",
+    title: "A body that jumps, rolls and dodges",
+    build: "v0.2 · movement",
+    progress: 45,
+    status: "done",
+    milestone: "Movement complete. The character can now be played as a runner rather than steered.",
+    state: "Partial environment modelling · jump, roll and side dodge wired · the full movement set in place · obstacles, death and coins still missing.",
+    did: [
+      "Part of the environment got modelled by hand, with the AI helping on the plain geometry while existing packs filled what a solo build cannot afford: a stylised village with day and night maps, and a birch-forest sample with grass, stone and trees set up for wind.",
+      "Jump, roll and left-right dodge are driven from the character Blueprint using the template’s motion assets plus Timeline curves. Retiming a Timeline is cheap; re-authoring a skeletal animation is not."
+    ],
+    assets: ["MM_Jump · MM_Fall_Loop · MM_Land — the jump arc", "MM_Dash — reading through a dodge", "BS_Idle_Walk_Run — the locomotion blend space", "map_village_day / map_village_night", "FREE_Stylized_Forest_Sample — trees, grass, stone"],
+    todo: ["Obstacles that spawn with the floor", "Collision that kills instead of pushing", "Death and restart", "Coin collection", "Result screen"],
+    problems: [
+      "The template’s clip set has Jump, Fall_Loop, Land and Dash, but no roll. The roll had to be retimed from the closest clip by hand.",
+      "The animation graph arrived tuned for a shooter. Entering the run state blended awkwardly, with a visible hitch every time a dodge ended.",
+      "Jumping during a dodge produced a slide: two Timelines writing to the same component, whichever ticked last won."
+    ],
+    solution: "One explicit state machine in the character Blueprint with a priority order — dodge over jump over run — so only one Timeline owns the transform at a time. Keep every curve editable from the Blueprint so timing can be tuned without touching the anim graph.",
+    shots: [
+      { src: "../media/journey/s2-a-island.webp", cap: "The boardwalk as it stood: a strip of planks floating over open water, mountains dropped in around it." },
+      { src: "../media/journey/s2-b-run.webp", cap: "Run — the template's run cycle, retimed through a Timeline curve instead of re-authored." },
+      { src: "../media/journey/s2-c-roll.webp", cap: "Roll — no roll clip shipped with the template, so the pose was bent out of Dash." },
+      { src: "../media/journey/s2-d-jump-start.webp", cap: "Jump — launch frame, driven by the same state machine as every other action." },
+      { src: "../media/journey/s2-e-jump-land.webp", cap: "Land — the pose Land returns to before blending back into Run." }
+    ]
+  },
+  {
+    date: "2026.11.09",
+    title: "Obstacles, death, coins, a first result screen",
+    build: "v0.3 · systems",
+    progress: 70,
+    status: "done",
+    milestone: "Systems pass: the run can be lost, scored and restarted.",
+    state: "Obstacles and collision · death · coin collection · three environment sets · result screen. Home page, shop and audio not started.",
+    did: [
+      "Obstacles spawn with the floor and collide with the character. Hitting one kills the run instead of shoving the player off the lane.",
+      "Coins collect on overlap and count up in a HUD.",
+      "Three environments modelled as swap sets — a boardwalk through the mountains, a lane inside the village, a path across open field — each spawning and despawning with the floor beneath it.",
+      "Then the result screen: coins collected, distance this run, best distance, a retry button and a home button, each with its own icon. The Home button pointed at a page that did not exist yet, which is why the next session had to happen."
+    ],
+    assets: ["Coins · distance · best distance — text readouts", "Retry · Home — two actions, one of them a dead end"],
+    todo: ["Build the home page the Home button promised", "Shop system: spend coins on runner characters", "Background music", "Bug pass before anything else is added"],
+    problems: [
+      "The result screen had a Home button and no home page behind it.",
+      "Coins bunched up at the seam between two floor segments.",
+      "Death fired twice on a single frame when two obstacles overlapped — two restart attempts, two resets, one broken state.",
+      "Collision boxes were inherited from the prototype meshes and did not match the models."
+    ],
+    solution: "Build the home page next session, before it is referenced from anywhere else. Place coin rows relative to segment length instead of at random positions, so a row cannot straddle a seam. Gate death behind a single isDead flag and let restart be the only thing that clears it.",
+    shots: [
+      { src: "../media/journey/s3-a-village.webp", cap: "Village swap set — timber frames and blue tile roofs, modelled to read at running speed." },
+      { src: "../media/journey/s3-b-trees.webp", cap: "Forest path swap set — a birch sample with grass and stone, set up for wind." },
+      { src: "../media/journey/s3-c-rocks.webp", cap: "Rock cluster at the edge of the boardwalk, moss on the flat tops." },
+      { src: "../media/journey/s3-d-gameover.webp", cap: "First result screen: coins, distance, best distance, and a Home button with nothing behind it." },
+      { src: "../media/journey/s3-e-street.webp", cap: "The lane inside the village, running — the shot that made the chase read as a chase." },
+      { src: "../media/journey/s3-f-spawn-obstacles.webp", cap: "Spawn Obstacles and Platform — break the lane structure, build an array, shuffle it, switch on the object type." }
+    ]
+  },
+  {
+    date: "2026.11.17",
+    title: "Homepage, a bug pass, and the shop opening",
+    build: "v0.4 · content + repair",
+    progress: 82,
+    status: "in progress",
+    milestone: "Presentation layer is in; the shop is half built.",
+    state: "Home page and its UI done · audio in · four classes of bug worked through · shop system started but not finished.",
+    did: [
+      "The home page and its UI finally exist, which closed the dead link from the result screen. Background music is in.",
+      "A full bug pass, run with the AI looking over my shoulder: collision box setup, action logic, coin distribution, UI display.",
+      "The shop is the new system: coins buy a different runner character, so currency earned in a run has somewhere to go. Started, not finished.",
+      "The bug pass is the honest part of this entry. Every one of these was visible in a build I had called done the week before."
+    ],
+    assets: ["Collision boxes: Box Extent still at prototype scale, so the wolf clipped through props", "Action logic: dodge and jump both bound to the same Timeline output", "Coin distribution: rows generated per segment but offset in world space, not local", "UI display: score text scaled with the viewport instead of the canvas"],
+    todo: ["Finish the shop: purchase flow and coin spend", "Character swap that survives a restart", "Audio mix pass", "Test the four bug classes in a packaged build", "Record a ten-second trailer of the current state"],
+    problems: [
+      "The shop has no purchase logic yet; the character list is still hard-coded.",
+      "Selected character resets when the run restarts.",
+      "Bugs only reproduce in the packaged build; the editor hides two of them.",
+      "Every environment is a borrowed pack. The game looks like the pack, not like the idea."
+    ],
+    solution: "Make the character list data-driven — one data table, one widget reading from it — so the shop stops needing code per character. Package a build every session from now on, because two of these bugs never appeared in the editor. Write each bug down as a repro before touching it; the ones I fixed fastest were the ones I could reproduce in three lines.",
+    shots: [
+      { src: "../media/journey/s4-a-menu-final.webp", cap: "Title page after the pass — logo, Play / Shop / Quit, all three wired to a real flow." },
+      { src: "../media/journey/s4-b-shop.webp", cap: "Character shop: four runners, coins spent on a swap. The list is still hard-coded, which is the next fix." },
+      { src: "../media/journey/s4-c-character.webp", cap: "BP_ThirdPersonCharacter — jump, side movement and roll each in their own graph section, one Timeline owning the transform at a time.", wide: true }
+    ]
+  }
+];
+
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html) n.innerHTML = html;
+  return n;
+};
+
+const root = document.getElementById("sessions");
+SESSIONS.forEach((s, i) => {
+  const card = el("article", "session" + (i === 1 ? " session--dark" : ""));
+  const top = el("div", "session__top");
+  top.appendChild(el("h3", "", `<span style="opacity:.45">0${i + 1}</span> ${s.title}`));
+  const tags = el("div", "tags");
+  tags.appendChild(el("span", "", s.date));
+  tags.appendChild(el("span", "", s.build));
+  top.appendChild(tags);
+  card.appendChild(top);
+  card.appendChild(el("div", "progress", `<i style="width:${s.progress}%"></i>`));
+
+  const fields = el("div", "fields");
+  const field = (label, body) => {
+    const f = el("div", "field");
+    f.appendChild(el("h4", "", label));
+    f.insertAdjacentHTML("beforeend", body);
+    return f;
+  };
+  fields.appendChild(field("development progress",
+    `<p class="ok">${s.status}</p><p>${s.milestone}</p><p style="margin-top:10px">${s.state}</p>`));
+  fields.appendChild(field("what I did", `<ul>${s.did.map((d) => `<li>${d}</li>`).join("")}</ul>`));
+  fields.appendChild(field("to-do list", `<ul>${s.todo.map((d) => `<li>${d}</li>`).join("")}</ul>`));
+  fields.appendChild(field("existing problems", `<ul>${s.problems.map((d) => `<li>${d}</li>`).join("")}</ul>`));
+  fields.appendChild(field("possible solution", `<p>${s.solution}</p>`));
+  fields.appendChild(field("what it looks like", `<ul>${s.assets.map((d) => `<li>${d}</li>`).join("")}</ul>`));
+  card.appendChild(fields);
+
+  if (s.shots) {
+    const cols = s.shots.length >= 3 ? 3 : 2;
+    const g = el("div", "shots shots--" + cols);
+    s.shots.forEach((f) => {
+      g.insertAdjacentHTML("beforeend",
+        '<figure' + (f.wide ? ' class="wide"' : '') + '><img src="' + f.src + '" alt=""><figcaption>' + f.cap + '</figcaption></figure>');
+    });
+    card.appendChild(g);
+  }
+  root.appendChild(card);
+});
+</script>
+</body>
+</html>
