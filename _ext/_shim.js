@@ -18,11 +18,11 @@
       if (raw && raw.indexOf('data:framer/page-link') === 0) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        location.assign('/My-Website/contact/');
+        location.assign('/contact/');
         return;
       }
       if (!raw || raw.indexOf('data:') === 0 || raw.indexOf('mailto:') === 0 || raw.indexOf('http') === 0) return;
-      var routeMap = { '#work': '/My-Website/ideation/', '#services': '/My-Website/visual-journey/', '#archive': '/My-Website/project/', '#reviews': '/My-Website/presentation/', '#testimonial': '/My-Website/presentation/' };
+      var routeMap = { '#work': '/ideation/', '#services': '/visual-journey/', '#archive': '/project/', '#reviews': '/presentation/', '#testimonial': '/presentation/' };
       var hashKey = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
       if (routeMap[hashKey] && raw.indexOf('/work/') === -1) {
         e.preventDefault();
@@ -33,7 +33,7 @@
       if (raw.indexOf('./work/') === 0) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        location.assign('/My-Website/ideation/');
+        location.assign('/ideation/');
         return;
       }
       var url = new URL(raw, BASE);
@@ -119,16 +119,16 @@
   var CARDS = [
     { name: "Project Premise", title: "Run, little one!", meta: "PROJECT 01",
       tag: "UNREAL ENGINE 5 · BLUEPRINT", label: "OPEN PRESENTATION ↗",
-      href: "/My-Website/presentation/", img: "/My-Website/media/journey/s3-e-street.webp" },
+      href: "/presentation/", img: "/media/journey/s3-e-street.webp" },
     { name: "Project Origins", title: "Twilight Faces", meta: "PROJECT 02",
       tag: "MEDIAPIPE · FACE TRACKING · P5.JS", label: "LAUNCH THE DEMO ↗",
-      href: "/My-Website/lab/twilight/", img: "/My-Website/media/proj-dusk.png" },
+      href: "/lab/twilight/", img: "/media/proj-dusk.png" },
     { name: "Project Design question", title: "Jelly Harbor", meta: "PROJECT 03",
       tag: "WEBGPU · REAL-TIME WATER", label: "LAUNCH THE DEMO ↗",
-      href: "/My-Website/lab/jelly-harbor/", img: "/My-Website/media/proj-jelly.png" },
+      href: "/lab/jelly-harbor/", img: "/media/proj-jelly.png" },
     { name: "Project Open questions", title: "Interactive Tableware", meta: "PROJECT 04",
       tag: "UNREAL ENGINE 5 · VR · SOUND", label: "OPEN THE DECK ↗",
-      href: "/My-Website/media/projects/vr-tableware.pdf", img: "/My-Website/media/proj-vr.png" }
+      href: "/media/projects/vr-tableware.pdf", img: "/media/proj-vr.png" }
   ];
   var OLD_TITLES = ["Premise", "Origins", "Design question", "Open questions"];
 
@@ -138,7 +138,7 @@
       var card = document.querySelector('a[data-framer-name="' + cfg.name + '"]');
       if (!card) continue;
       card.setAttribute("href", cfg.href);
-      if (cfg.href.indexOf(".pdf") > -1 || cfg.href.indexOf("/My-Website/lab/") > -1) {
+      if (cfg.href.indexOf(".pdf") > -1 || cfg.href.indexOf("/lab/") > -1) {
         card.setAttribute("target", "_blank");
         card.setAttribute("rel", "noopener");
       }
@@ -243,4 +243,40 @@
   else fitStickers();
   [700, 1600, 3000].forEach(function (ms) { setTimeout(fitStickers, ms); });
   window.addEventListener("resize", function () { setTimeout(fitStickers, 250); });
+})();
+
+/* --- round 14: archive photo wall -> six drawings ------------------------- */
+(function () {
+  var ART = [
+    { frame: "Archive Photo Center", file: "a-center.webp", ratio: 974 / 1200 },
+    { frame: "Archive Photo L1", file: "a-l1.webp", ratio: 466 / 564 },
+    { frame: "Archive Photo L2", file: "a-l2.webp", ratio: 1118 / 1200 },
+    { frame: "Archive Photo L3", file: "a-l3.webp", ratio: 1 },
+    { frame: "Archive Photo L4", file: "a-l4.webp", ratio: 1200 / 675 },
+    { frame: "Archive Photo R1", file: "a-r1.webp", ratio: 1200 / 848 }
+  ];
+  function applyArchive() {
+    var stage = document.querySelector('[data-framer-name="Archive Stage"]');
+    if (!stage) return false;
+    ART.forEach(function (item) {
+      var frame = stage.querySelector('[data-framer-name="' + item.frame + '"]');
+      if (!frame) return;
+      var img = frame.querySelector("img");
+      if (!img) return;
+      var url = "/media/archive/" + item.file;
+      if (img.getAttribute("src") === url) return;
+      img.removeAttribute("srcset");
+      img.setAttribute("src", url);
+      img.style.objectFit = "cover";
+      var r = frame.getBoundingClientRect();
+      if (item.ratio > 1.08 && r.height > 0) {
+        frame.style.width = Math.round(r.height * item.ratio) + "px";
+      }
+    });
+    return true;
+  }
+  function boot() { if (!applyArchive()) { setTimeout(applyArchive, 1200); setTimeout(applyArchive, 3000); } }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  [1500, 3000, 5000].forEach(function (ms) { setTimeout(applyArchive, ms); });
 })();
