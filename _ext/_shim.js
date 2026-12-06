@@ -18,11 +18,11 @@
       if (raw && raw.indexOf('data:framer/page-link') === 0) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        location.assign('/contact/');
+        location.assign('/My-Website/contact/');
         return;
       }
       if (!raw || raw.indexOf('data:') === 0 || raw.indexOf('mailto:') === 0 || raw.indexOf('http') === 0) return;
-      var routeMap = { '#work': '/ideation/', '#services': '/visual-journey/', '#archive': '/project/', '#reviews': '/presentation/', '#testimonial': '/presentation/' };
+      var routeMap = { '#work': '/My-Website/ideation/', '#services': '/My-Website/visual-journey/', '#archive': '/My-Website/project/', '#reviews': '/My-Website/presentation/', '#testimonial': '/My-Website/presentation/' };
       var hashKey = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
       if (routeMap[hashKey] && raw.indexOf('/work/') === -1) {
         e.preventDefault();
@@ -33,7 +33,7 @@
       if (raw.indexOf('./work/') === 0) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        location.assign('/ideation/');
+        location.assign('/My-Website/ideation/');
         return;
       }
       var url = new URL(raw, BASE);
@@ -119,16 +119,16 @@
   var CARDS = [
     { name: "Project Premise", title: "Run, little one!", meta: "PROJECT 01",
       tag: "UNREAL ENGINE 5 · BLUEPRINT", label: "OPEN PRESENTATION ↗",
-      href: "/presentation/", img: "/media/journey/s3-e-street.webp" },
+      href: "/My-Website/presentation/", img: "/My-Website/media/journey/s3-e-street.webp" },
     { name: "Project Origins", title: "Twilight Faces", meta: "PROJECT 02",
       tag: "MEDIAPIPE · FACE TRACKING · P5.JS", label: "LAUNCH THE DEMO ↗",
-      href: "/lab/twilight/", img: "/media/proj-dusk.png" },
+      href: "/My-Website/lab/twilight/", img: "/My-Website/media/proj-dusk.png" },
     { name: "Project Design question", title: "Jelly Harbor", meta: "PROJECT 03",
       tag: "WEBGPU · REAL-TIME WATER", label: "LAUNCH THE DEMO ↗",
-      href: "/lab/jelly-harbor/", img: "/media/proj-jelly.png" },
+      href: "/My-Website/lab/jelly-harbor/", img: "/My-Website/media/proj-jelly.png" },
     { name: "Project Open questions", title: "Interactive Tableware", meta: "PROJECT 04",
       tag: "UNREAL ENGINE 5 · VR · SOUND", label: "OPEN THE DECK ↗",
-      href: "/media/projects/vr-tableware.pdf", img: "/media/proj-vr.png" }
+      href: "/My-Website/media/projects/vr-tableware.pdf", img: "/My-Website/media/proj-vr.png" }
   ];
   var OLD_TITLES = ["Premise", "Origins", "Design question", "Open questions"];
 
@@ -138,7 +138,7 @@
       var card = document.querySelector('a[data-framer-name="' + cfg.name + '"]');
       if (!card) continue;
       card.setAttribute("href", cfg.href);
-      if (cfg.href.indexOf(".pdf") > -1 || cfg.href.indexOf("/lab/") > -1) {
+      if (cfg.href.indexOf(".pdf") > -1 || cfg.href.indexOf("/My-Website/lab/") > -1) {
         card.setAttribute("target", "_blank");
         card.setAttribute("rel", "noopener");
       }
@@ -263,7 +263,7 @@
       if (!frame) return;
       var img = frame.querySelector("img");
       if (!img) return;
-      var url = "/media/archive/" + item.file;
+      var url = "/My-Website/media/archive/" + item.file;
       if (img.getAttribute("src") === url) return;
       img.removeAttribute("srcset");
       img.setAttribute("src", url);
