@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Zhao Yike</title>
+<link rel="stylesheet" href="../pages.css">
+<style>
+  .drop { padding: 8px 0 64px; }
+  .drop a.mail-big {
+    display: inline-block;
+    margin: 10px 0 44px;
+    font-size: clamp(30px, 5.6vw, 74px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .drop a.mail-big:hover { border-bottom-color: var(--lime); }
+  .drop__cols { display: grid; grid-template-columns: 1fr; gap: 26px; max-width: 980px; }
+  .drop__cols h4 {
+    margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.45;
+  }
+  .drop__cols a {
+    display: inline-block;
+    margin: 0 22px 12px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(246, 240, 228, 0.78);
+    text-decoration: none;
+  }
+  .drop__cols a:hover { color: var(--lime); }
+  .about__name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; }
+  .about__name span { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; opacity: 0.5; }
+
+  /* the who chapter: both columns start and end on the same line */
+  .facts { align-items: stretch; }
+  .facts .prose { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .facts dl.meta {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 1px solid rgba(246, 240, 228, 0.22);
+    border-bottom: 1px solid rgba(246, 240, 228, 0.22);
+  }
+
+  /* the exchange cards — same pair as the contact page, quieter scale */
+  .say { padding: 56px 0 10px; }
+  .say__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .say__card {
+    border-radius: 26px;
+    padding: 30px 30px 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 486px;
+  }
+  .say__card--lime { background: var(--lime); color: var(--ink); }
+  .say__card--lime h3,
+  .say__card--lime .say__steps li,
+  .say__card--lime .say__note { color: var(--ink); }
+  .say__card--lime .say__pill { background: var(--ink); color: var(--lime); }
+  .say__card--lime .say__pill i { background: var(--lime); }
+  .say__card--lime .say__steps b { opacity: 0.55; }
+  .say__card--blue { background: var(--blue); color: var(--cream); }
+  .say__card h3 {
+    margin: 12px 0 0;
+    font-size: clamp(28px, 3.1vw, 42px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    max-width: 12ch;
+  }
+  .say__card--lime .eyebrow { color: var(--ink); opacity: 0.55; }
+  .say__card--blue .eyebrow { color: var(--cream); opacity: 0.62; }
+  .say__form select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 13px 40px 13px 15px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--cream);
+    background-color: rgba(246, 240, 228, 0.06);
+    border: 1px solid rgba(246, 240, 228, 0.28);
+    border-radius: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F6F0E4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+  }
+  .say__form select option { color: #10132e; background: #f6f0e4; }
+  .ai-note {
+    margin: 18px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(246, 240, 228, 0.55);
+    max-width: 92ch;
+  }
+  .ai-note b { color: var(--lime); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; }
+  .say__steps { list-style: none; margin: 30px 0 0; padding: 0; }
+  .say__steps li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding: 13px 0;
+    border-top: 1px solid rgba(12, 14, 43, 0.24);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .say__steps b { font-family: var(--mono); font-size: 11px; font-weight: 400; opacity: 0.6; }
+  .say__note { margin: 22px 0 0; font-size: 15.5px; line-height: 1.55; opacity: 0.86; max-width: 34ch; }
+  .say__pill {
+    align-self: flex-start;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--lime);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .say__pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+
+  .say__form { margin: 22px 0 0; display: grid; gap: 12px; }
+  .say__row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  .say__form label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; }
+  .say__form input,
+  .say__form textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid rgba(246, 240, 228, 0.3);
+    border-radius: 12px;
+    background: rgba(246, 240, 228, 0.06);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 15px;
+    outline: none;
+  }
+  .say__form input::placeholder,
+  .say__form textarea::placeholder { color: rgba(246, 240, 228, 0.45); }
+  .say__form textarea { resize: vertical; min-height: 92px; }
+  .say__form input:focus,
+  .say__form textarea:focus { border-color: var(--lime); }
+  .say__send {
+    margin-top: 14px;
+    display: block;
+    text-align: center;
+    padding: 17px 20px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .say__send:hover { background: var(--cream); }
+
+  /* greeting stickers — the homepage pile, ported: same blobs, same places,
+     same motion config (drag + momentum, hover 1.1/-6deg, tap 0.9, enter drop) */
+  .pile-wrap { position: relative; height: 220px; margin-top: 44px; }
+  .pile {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1360px;
+    height: 220px;
+    margin-left: -680px;
+    transform: scale(var(--k, 1));
+    transform-origin: top center;
+  }
+  .st {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    translate: var(--dx, 0px) var(--dy, 0px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: translate;
+    opacity: 0;
+  }
+  .st.is-in { opacity: 1; }
+  .st.is-drag { cursor: grabbing; }
+
+  .st__card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    transform: rotate(var(--r)) translateY(-520px);
+    opacity: 0;
+    transition:
+      transform 900ms cubic-bezier(0.16, 1.05, 0.3, 1),
+      opacity 500ms linear;
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .st.is-in .st__card { transform: rotate(var(--r)); opacity: 1; }
+
+  .st:hover .st__card {
+    transform: rotate(-6deg) scale(1.1) translateY(-10px);
+    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms linear;
+  }
+  .st.is-press .st__card {
+    transform: rotate(0deg) scale(0.9);
+    transition: transform 250ms cubic-bezier(0.3, 1.4, 0.5, 1), opacity 300ms linear;
+  }
+
+  .st__shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: st-spin 24s linear infinite;
+    animation-play-state: paused;
+  }
+  .st.is-in .st__shape { animation-play-state: running; }
+  @keyframes st-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+  .st__word {
+    position: relative;
+    display: inline-block;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0c0e2b;
+    pointer-events: none;
+    transform-origin: center center;
+  }
+  .st.is-drag .st__card { transition: none; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav__logo" href="../"><i>Crusoe</i></a>
+    <div class="nav__links">
+      <a href="../ideation/">Ideation</a>
+      <a href="../visual-journey/">Visual Journey</a>
+      <a href="../project/">Project</a>
+      <a href="../presentation/">Presentation</a>
+      
+    </div>
+    <a class="nav__cta" href="../about/">about ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">( 05 — about · the living studio )</div>
+    <h1 class="about__name">Zhao <em>Yike</em></h1>
+    <p class="lede">Animation and interactive media student in Zhuhai. I build small playable worlds, and the interface that decides whether anyone stays long enough to play them twice.</p>
+    <dl class="meta">
+      <div><dt>name</dt><dd>Zhao Yike · 赵怡可</dd></div>
+      <div><dt>based in</dt><dd>Zhuhai, Guangdong</dd></div>
+      <div><dt>study</dt><dd>BNU-HKBU · UIC</dd></div>
+      <div><dt>status</dt><dd>Open to internships</dd></div>
+    </dl>
+  </header>
+
+  <section class="drop">
+    <div class="eyebrow">( drop a line )</div>
+    <a class="mail-big" href="mailto:zyk1880@gmail.com">zyk1880@gmail.com</a>
+    <div class="drop__cols">
+      <div>
+        <h4>menu</h4>
+        <a href="../ideation/">Ideation</a>
+        <a href="../visual-journey/">Visual Journey</a>
+        <a href="../project/">Project</a>
+        <a href="../presentation/">Presentation</a>
+        <a href="../contact/">Contact</a>
+      </div>
+      <div>
+        <h4>social</h4>
+        <a href="https://github.com/MrKOKO1880" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener">Discord</a>
+        <a href="mailto:zyk1880@gmail.com">Email</a>
+        <a href="https://github.com/MrKOKO1880/My-Website" target="_blank" rel="noopener">Repo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" style="border-top:none;padding-top:0">
+    <div class="eyebrow">( 01 — who )</div>
+    <h2 style="margin:14px 0 30px;max-width:18ch">A student, and a <em>studio of one</em>.</h2>
+    <div class="grid-2 facts">
+      <div class="prose">
+        <p>I am in the Animation and Interactive Media programme at BNU-HKBU United International College, second year, based in Zhuhai. Most of what I make starts as a drawing and ends as something you can move through: a level built in Unreal, a browser piece, a small interface that holds a whole loop together.</p>
+        <p>What I like is the boring structural part. A drawing is finished when it looks right; a playable thing is finished when the loop closes — you die, you keep the coins, you buy the character, you go again. That is the part I keep choosing to work on.</p>
+        <p>This site is the studio log rather than a portfolio: the references I looked at, the builds that failed, the screenshots after each pass. Everything here comes from a file that exists in the working log, not from a story written afterwards.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>name</dt><dd>Zhao Yike · 赵怡可</dd></div>
+        <div><dt>based in</dt><dd>Zhuhai, Guangdong, CN</dd></div>
+        <div><dt>school</dt><dd>BNU-HKBU United International College</dd></div>
+        <div><dt>major</dt><dd>Animation and Interactive Media</dd></div>
+        <div><dt>focus</dt><dd>Game feel · UI · visual direction</dd></div>
+        <div><dt>status</dt><dd>Open to internships from 2027</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="say">
+    <div class="say__grid">
+      <div class="say__card say__card--lime">
+        <div class="eyebrow">( say hello )</div>
+        <h3>Let’s make something good.</h3>
+        <ul class="say__steps">
+          <li><b>01</b>A short brief</li>
+          <li><b>02</b>Greybox and a plan</li>
+          <li><b>03</b>Build, test, ship</li>
+        </ul>
+        <p class="say__note">Animation and interactive media student in Zhuhai. If it is a screen someone runs, clicks or reads, it is worth a conversation.</p>
+        <span class="say__pill"><i></i>open to internships</span>
+      </div>
+      <div class="say__card say__card--blue">
+        <div class="eyebrow">( say hello )</div>
+        <h3>what are you building?</h3>
+        <div class="say__form">
+          <div class="say__row">
+            <label><span>name</span><input id="sayName" placeholder="Crusoe Zhao"></label>
+            <label><span>email</span><input id="sayEmail" type="email" placeholder="your@email.com"></label>
+          </div>
+          <label><span>budget</span>
+            <select id="sayBudget">
+              <option>Internship</option>
+              <option>Freelance, one screen</option>
+              <option>Course project</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label><span>message</span><textarea id="sayMsg" placeholder="What are you making, and when do you need it…"></textarea></label>
+        </div>
+        <a class="say__send" id="saySend" href="mailto:zyk1880@gmail.com">send it ↗</a>
+      </div>
+    </div>
+    <p class="ai-note"><b>AI use</b> — an agent wrote most of the C++ and the Slate code, ran the Unreal command line and read the logs when a build broke. The direction, the scope, the prices and every visual call are mine, and the working log keeps the evidence.</p>
+  </section>
+
+  <section class="chapter" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="eyebrow">( 02 — now )</div>
+    <h2 style="margin:14px 0 26px">What is <em>next</em>.</h2>
+    <div class="prose" style="max-width:70ch">
+      <p>Package the build into a named executable, write the audio credits, and re-pace the level so a coin trail lands every eight to twelve seconds. Then a second loop on top of the first: something to spend coins on that is not a character.</p>
+      <p>I am looking for an internship in game UI, interaction design or a small studio where one person still touches the whole build.</p>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The work is <em>over here.</em></h2>
+    <a class="mail" href="../project/">Read the project ↗</a>
+  </div>
+</section>
+
+<footer class="footer" style="padding-bottom:0;overflow:clip;position:relative">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h4>menu</h4>
+        <a href="../ideation/">Ideation</a>
+        <a href="../visual-journey/">Visual Journey</a>
+        <a href="../project/">Project</a>
+        <a href="../presentation/">Presentation</a>
+        <a href="../about/">About</a>
+      </div>
+      <div>
+        <h4>elsewhere</h4>
+        <a href="https://github.com/MrKOKO1880" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener">Discord</a>
+        <a href="mailto:zyk1880@gmail.com">Email</a>
+      </div>
+      <div>
+        <h4>studio</h4>
+        <a href="../contact/">Contact</a>
+        <a href="../">Home</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Zhao Yike</span>
+      <span>Zhuhai, CN · 22.27° N</span>
+      <a href="#top" style="text-decoration:none">back to top ↑</a>
+    </div>
+  </div>
+<section class="pile-wrap" style="margin-top:44px">
+  <div class="pile" id="pile">
+    <div class="st" style="--x:0px;--y:40px;--s:210px;--r:-10deg" data-i="0">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M90.16 13.79 Q100.00 1.00 109.84 13.79 Q119.67 26.59 134.59 20.43 Q149.50 14.26 151.62 30.26 Q153.74 46.26 169.74 48.38 Q185.74 50.50 179.57 65.41 Q173.41 80.33 186.21 90.16 Q199.00 100.00 186.21 109.84 Q173.41 119.67 179.57 134.59 Q185.74 149.50 169.74 151.62 Q153.74 153.74 151.62 169.74 Q149.50 185.74 134.59 179.57 Q119.67 173.41 109.84 186.21 Q100.00 199.00 90.16 186.21 Q80.33 173.41 65.41 179.57 Q50.50 185.74 48.38 169.74 Q46.26 153.74 30.26 151.62 Q14.26 149.50 20.43 134.59 Q26.59 119.67 13.79 109.84 Q1.00 100.00 13.79 90.16 Q26.59 80.33 20.43 65.41 Q14.26 50.50 30.26 48.38 Q46.26 46.26 48.38 30.26 Q50.50 14.26 65.41 20.43 Q80.33 26.59 90.16 13.79 Z" fill="#FF6B2C"/></svg>
+        <span class="st__word">你好</span>
+      </div>
+    </div>
+    <div class="st" style="--x:200px;--y:90px;--s:190px;--r:8deg" data-i="1">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M86.32 12.91 Q100.00 1.00 113.68 12.91 Q127.36 24.82 145.50 24.49 Q163.64 24.16 166.46 42.08 Q169.28 60.00 183.39 71.40 Q197.50 82.81 188.14 98.35 Q178.78 113.89 182.26 131.70 Q185.74 149.50 168.58 155.39 Q151.42 161.28 142.64 177.16 Q133.86 193.03 116.93 186.51 Q100.00 180.00 83.07 186.51 Q66.14 193.03 57.36 177.16 Q48.58 161.28 31.42 155.39 Q14.26 149.50 17.74 131.70 Q21.22 113.89 11.86 98.35 Q2.50 82.81 16.61 71.40 Q30.72 60.00 33.54 42.08 Q36.36 24.16 54.50 24.49 Q72.64 24.82 86.32 12.91 Z" fill="#F6F0E4"/></svg>
+        <span class="st__word">hello</span>
+      </div>
+    </div>
+    <div class="st" style="--x:400px;--y:50px;--s:200px;--r:-4deg" data-i="2">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M88.90 23.71 Q100.00 1.00 111.10 23.71 Q122.20 46.41 146.10 38.21 Q170.00 30.00 161.79 53.90 Q153.59 77.80 176.29 88.90 Q199.00 100.00 176.29 111.10 Q153.59 122.20 161.79 146.10 Q170.00 170.00 146.10 161.79 Q122.20 153.59 111.10 176.29 Q100.00 199.00 88.90 176.29 Q77.80 153.59 53.90 161.79 Q30.00 170.00 38.21 146.10 Q46.41 122.20 23.71 111.10 Q1.00 100.00 23.71 88.90 Q46.41 77.80 38.21 53.90 Q30.00 30.00 53.90 38.21 Q77.80 46.41 88.90 23.71 Z" fill="#D9F65B"/></svg>
+        <span class="st__word">hola</span>
+      </div>
+    </div>
+    <div class="st" style="--x:770px;--y:60px;--s:210px;--r:12deg" data-i="3">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M87.27 37.77 Q100.00 1.00 112.73 37.77 Q125.46 74.54 162.23 87.27 Q199.00 100.00 162.23 112.73 Q125.46 125.46 112.73 162.23 Q100.00 199.00 87.27 162.23 Q74.54 125.46 37.77 112.73 Q1.00 100.00 37.77 87.27 Q74.54 74.54 87.27 37.77 Z" fill="#FF6B2C"/></svg>
+        <span class="st__word">bonjour</span>
+      </div>
+    </div>
+    <div class="st" style="--x:980px;--y:100px;--s:200px;--r:-8deg" data-i="4">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M90.16 13.79 Q100.00 1.00 109.84 13.79 Q119.67 26.59 134.59 20.43 Q149.50 14.26 151.62 30.26 Q153.74 46.26 169.74 48.38 Q185.74 50.50 179.57 65.41 Q173.41 80.33 186.21 90.16 Q199.00 100.00 186.21 109.84 Q173.41 119.67 179.57 134.59 Q185.74 149.50 169.74 151.62 Q153.74 153.74 151.62 169.74 Q149.50 185.74 134.59 179.57 Q119.67 173.41 109.84 186.21 Q100.00 199.00 90.16 186.21 Q80.33 173.41 65.41 179.57 Q50.50 185.74 48.38 169.74 Q46.26 153.74 30.26 151.62 Q14.26 149.50 20.43 134.59 Q26.59 119.67 13.79 109.84 Q1.00 100.00 13.79 90.16 Q26.59 80.33 20.43 65.41 Q14.26 50.50 30.26 48.38 Q46.26 46.26 48.38 30.26 Q50.50 14.26 65.41 20.43 Q80.33 26.59 90.16 13.79 Z" fill="#D9F65B"/></svg>
+        <span class="st__word">hallo</span>
+      </div>
+    </div>
+    <div class="st" style="--x:1170px;--y:40px;--s:190px;--r:6deg" data-i="5">
+      <div class="st__card">
+        <svg class="st__shape" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M86.32 12.91 Q100.00 1.00 113.68 12.91 Q127.36 24.82 145.50 24.49 Q163.64 24.16 166.46 42.08 Q169.28 60.00 183.39 71.40 Q197.50 82.81 188.14 98.35 Q178.78 113.89 182.26 131.70 Q185.74 149.50 168.58 155.39 Q151.42 161.28 142.64 177.16 Q133.86 193.03 116.93 186.51 Q100.00 180.00 83.07 186.51 Q66.14 193.03 57.36 177.16 Q48.58 161.28 31.42 155.39 Q14.26 149.50 17.74 131.70 Q21.22 113.89 11.86 98.35 Q2.50 82.81 16.61 71.40 Q30.72 60.00 33.54 42.08 Q36.36 24.16 54.50 24.49 Q72.64 24.82 86.32 12.91 Z" fill="#7B83FF"/></svg>
+        <span class="st__word">Привет</span>
+      </div>
+    </div>
+  </div>
+</section>
+</footer>
+
+
+
+<script>
+  // SEND IT composes a mail from the fields — no backend, no fake submit.
+  (function () {
+    var send = document.getElementById('saySend');
+    if (!send) return;
+    send.addEventListener('click', function () {
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+      var body = [v('sayMsg'), '', 'budget: ' + (v('sayBudget') || '-'), '— ' + (v('sayName') || ''), v('sayEmail')]
+        .filter(Boolean).join('\n');
+      send.setAttribute('href', 'mailto:zyk1880@gmail.com?subject=' +
+        encodeURIComponent('Hello from the site') + '&body=' + encodeURIComponent(body));
+    });
+  })();
+
+  // Sticker pile: ported from the homepage component.
+  // drag with momentum, hover lift, tap squash, enter drop, slow blob spin.
+  (function () {
+    var pile = document.getElementById('pile');
+    if (!pile) return;
+    var wrap = pile.parentElement;
+    var k = 1;
+    var z = 10;
+
+    function fit() {
+      k = Math.min(1, wrap.clientWidth / 1360);
+      pile.style.setProperty('--k', k);
+    }
+    fit();
+    window.addEventListener('resize', fit);
+
+    var sts = [].slice.call(pile.querySelectorAll('.st'));
+
+    // enter: the homepage reveals the pile at 20% visibility, staggered
+    sts.forEach(function (st, i) {
+      st.style.setProperty('--i', String(i));
+      st.dataset.i = String(i);
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    sts.forEach(function (st) { io.observe(st); });
+
+    // words shrink to fit the blob, same ratios the site uses for the greetings
+    function fitWords() {
+      pile.querySelectorAll('.st__word').forEach(function (w) {
+        var word = (w.textContent || '').trim();
+        var len = word.length;
+        var ratio = len <= 4 ? 0.88 : len <= 7 ? 0.76 : len <= 9 ? 0.6 : len <= 12 ? 0.54 : 0.48;
+        w.style.transform = 'scale(' + ratio + ')';
+      });
+    }
+    fitWords();
+    [400, 1200, 2500].forEach(function (ms) { setTimeout(fitWords, ms); });
+
+    sts.forEach(function (st) {
+      var dx = 0, dy = 0;
+      var sx = 0, sy = 0, ox = 0, oy = 0;
+      var dragging = false, pid = null;
+      var vx = 0, vy = 0, lx = 0, ly = 0, lt = 0;
+      var raf = 0;
+
+      function apply() {
+        st.style.setProperty('--dx', dx + 'px');
+        st.style.setProperty('--dy', dy + 'px');
+      }
+
+      function stopMomentum() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+
+      function momentum() {
+        stopMomentum();
+        function step() {
+          vx *= 0.94;
+          vy *= 0.94;
+          dx += vx;
+          dy += vy;
+          apply();
+          if (Math.abs(vx) < 0.08 && Math.abs(vy) < 0.08) { raf = 0; return; }
+          raf = requestAnimationFrame(step);
+        }
+        if (Math.abs(vx) > 0.08 || Math.abs(vy) > 0.08) raf = requestAnimationFrame(step);
+      }
+
+      st.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopMomentum();
+        dragging = true;
+        pid = e.pointerId;
+        st.setPointerCapture(pid);
+        st.classList.add('is-press');
+        st.style.zIndex = String(++z);
+        sx = e.clientX; sy = e.clientY; ox = dx; oy = dy;
+        vx = vy = 0; lx = e.clientX; ly = e.clientY; lt = performance.now();
+      });
+
+      st.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        dx = ox + (e.clientX - sx) / k;
+        dy = oy + (e.clientY - sy) / k;
+        apply();
+        var now = performance.now();
+        var dt = now - lt;
+        if (dt > 0) {
+          vx = ((e.clientX - lx) / k) / dt * 16;
+          vy = ((e.clientY - ly) / k) / dt * 16;
+        }
+        lx = e.clientX; ly = e.clientY; lt = now;
+      });
+
+      function end(e) {
+        if (!dragging) return;
+        dragging = false;
+        st.classList.remove('is-press');
+        if (pid !== null && st.hasPointerCapture && st.hasPointerCapture(pid)) st.releasePointerCapture(pid);
+        pid = null;
+        momentum();
+      }
+      st.addEventListener('pointerup', end);
+      st.addEventListener('pointercancel', end);
+      st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+  })();
+</script>
+
+</body>
+</html>
