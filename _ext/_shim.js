@@ -280,3 +280,158 @@
   else boot();
   [1500, 3000, 5000].forEach(function (ms) { setTimeout(applyArchive, ms); });
 })();
+
+/* --- round 15: replace the stock tiles and the portrait ------------------- */
+(function () {
+  var SWAPS = [
+    { frame: 'Portrait', file: '/My-Website/media/avatar-yike.jpg' },
+    { frame: 'Archive Photo R2', file: '/My-Website/media/art-jett.jpg' },
+    { frame: 'Archive Photo R3', file: '/My-Website/media/art-clove.jpg' },
+    { frame: 'Archive Photo R4', file: '/My-Website/media/art-sketch.jpg' }
+  ];
+  var busy = false;
+  function applySwaps() {
+    if (busy) return;
+    busy = true;
+    try {
+      for (var i = 0; i < SWAPS.length; i++) {
+        var s = SWAPS[i];
+        var frames = document.querySelectorAll('[data-framer-name="' + s.frame + '"]');
+        for (var j = 0; j < frames.length; j++) {
+          var img = frames[j].querySelector('img');
+          if (!img) continue;
+          if (img.getAttribute('src') === s.file) continue;
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          img.setAttribute('src', s.file);
+          img.style.objectFit = 'cover';
+        }
+      }
+    } finally { busy = false; }
+  }
+  function boot() {
+    applySwaps();
+    [800, 1600, 2600, 4200].forEach(function (ms) { setTimeout(applySwaps, ms); });
+    if (window.MutationObserver) {
+      new MutationObserver(applySwaps).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  // round 16: the nav CTA still says "let's talk" inside the Framer bundle, and
+  // hydration rewrites the DOM after load, so rename it here instead of in the
+  // HTML. Same for its target: /My-Website/about/ replaces /My-Website/contact/.
+  (function () {
+    function aboutUrl() {
+      // local mirror is served from the domain root, GitHub Pages from /My-Website/
+      var probe = document.querySelector('link[href*="/My-Website/"],script[src*="/My-Website/"],img[src*="/My-Website/"]');
+      return (probe ? '/My-Website/' : '/') + 'about/';
+    }
+    function relabel(a) {
+      var label = /[A-Z]{4}/.test(a.textContent) ? 'ABOUT ↗' : 'about ↗';
+      var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+      var node, hit = false;
+      while ((node = walker.nextNode())) {
+        if (/let[’']?s\s*talk/i.test(node.nodeValue)) {
+          node.nodeValue = label;
+          hit = true;
+        }
+      }
+      a.setAttribute('href', aboutUrl());
+      a.setAttribute('data-about-cta', '1');
+      return hit;
+    }
+    function sweep() {
+      var list = document.querySelectorAll('a[href]:not([data-about-cta])');
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i];
+        var t = a.textContent || '';
+        if (/let[’']?s\s*talk/i.test(t) && t.length < 40) relabel(a);
+      }
+    }
+    sweep();
+    [300, 900, 1800, 3200].forEach(function (ms) { setTimeout(sweep, ms); });
+    var mo = new MutationObserver(function () { sweep(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+})();
+
+/* --- round 17: visual journey folders --- */
+(function () {
+  var MAP = {
+    'Base scene': '/My-Website/media/journey/s1-a-floor-bp.webp',
+    'Core movement': '/My-Website/media/journey/s2-b-run.webp',
+    'Collision systems': '/My-Website/media/journey/s3-c-rocks-1400.webp',
+    'Full content': '/My-Website/media/journey/s2-a-island.webp',
+    'The shop': '/My-Website/media/journey/s4-b-shop.webp',
+    'Final packaging': '/My-Website/media/journey/s3-d-gameover.webp'
+  };
+  var busy = false;
+  function sweep() {
+    if (busy) return;
+    busy = true;
+    try {
+      var imgs = document.querySelectorAll('[data-framer-name="Service Folders"] img[alt], [data-framer-name="Services"] img[alt]');
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var want = MAP[(img.getAttribute('alt') || '').trim()];
+        if (!want) continue;
+        if ((img.getAttribute('src') || '') === want) continue;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.setAttribute('src', want);
+        img.style.objectFit = 'cover';
+      }
+    } finally { busy = false; }
+  }
+  function boot() {
+    sweep();
+    [700, 1500, 2600, 4000].forEach(function (ms) { setTimeout(sweep, ms); });
+    if (window.MutationObserver) {
+      new MutationObserver(sweep).observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'alt']
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+/* --- round 18: fan mail stamps --- */
+(function () {
+  var STAMPS = [
+    '/My-Website/media/journey/s4-a-menu-final.webp',
+    '/My-Website/media/journey/s3-e-street.webp',
+    '/My-Website/media/journey/s3-d-gameover.webp'
+  ];
+  var busy = false;
+  function sweep() {
+    if (busy) return;
+    busy = true;
+    try {
+      var deck = document.querySelector('[data-framer-name="Fan Mail Deck"]');
+      if (!deck) return;
+      var imgs = deck.querySelectorAll('img');
+      for (var i = 0; i < imgs.length && i < STAMPS.length; i++) {
+        var img = imgs[i];
+        if ((img.getAttribute('src') || '') === STAMPS[i]) continue;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.setAttribute('src', STAMPS[i]);
+        img.style.objectFit = 'cover';
+      }
+    } finally { busy = false; }
+  }
+  function boot() {
+    sweep();
+    [700, 1500, 2600, 4000].forEach(function (ms) { setTimeout(sweep, ms); });
+    if (window.MutationObserver) {
+      new MutationObserver(sweep).observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['src']
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
