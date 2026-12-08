@@ -4,7 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentation — Crusoe Zhao</title>
+<meta name="description" content="Run, Little One! — a third-person fantasy parkour game built in Unreal Engine 5.6. Five-minute presentation: the site, the game, the demo, the process, the AI workflow, the reflection.">
 <link rel="stylesheet" href="../pages.css">
+<style>
+  /* page-local layout: presentation only */
+  .hero__shot { margin-top: 44px; }
+  figure.wide16 img { height: auto; aspect-ratio: 16 / 9; object-position: center 62%; }
+  .hero__shot img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 42vw, 520px);
+    object-fit: cover;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+  }
+  .run {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .run li { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .run li a { text-decoration: none; border-bottom: 1px solid transparent; }
+  .run li a:hover { border-bottom-color: currentColor; opacity: 1; }
+
+  .zh {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: rgba(246, 240, 228, 0.52);
+  }
+  .note {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    border-left: 2px solid var(--lime);
+    background: rgba(217, 246, 91, 0.05);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    color: rgba(246, 240, 228, 0.62);
+  }
+  .note b { color: var(--lime); font-weight: 500; }
+
+  /* six section cards */
+  .six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0 0; }
+  .card {
+    background: #151833;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #0f1230;
+  }
+  .card h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: rgba(246, 240, 228, 0.74); }
+  .card .zh { font-size: 13px; margin-top: 6px; }
+
+  /* goal / element grids */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 0; }
+  .goal {
+    background: #151833;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+  }
+  .goal b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; }
+  .goal h4 { margin: 0 0 6px; font-size: 17px; }
+  .goal p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(246, 240, 228, 0.75); }
+
+  .elements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0 0; }
+  .element figure { margin: 0; }
+  .element img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #0f1230;
+  }
+  .element h4 { margin: 16px 0 6px; font-size: 18px; }
+  .element h4 span { font-family: var(--mono); font-size: 11px; opacity: 0.5; margin-right: 8px; }
+  .element p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(246, 240, 228, 0.74); }
+
+  /* demo */
+  .demo { margin: 28px 0 0; }
+  .demo__frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0f1230;
+  }
+  .demo__frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .demo__tag {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 0; }
+  .step4 { padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+  .step4 b { display: block; font-family: var(--mono); font-size: 11px; color: var(--lime); margin-bottom: 10px; }
+  .step4 h4 { margin: 0 0 6px; font-size: 16px; }
+  .step4 p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(246, 240, 228, 0.7); }
+
+  /* why this game */
+  .why { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; margin: 52px 0 0; align-items: start; }
+  .why__text h3 { margin: 12px 0 22px; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.06; letter-spacing: -0.02em; }
+  .why__text h3 em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .why__text p { margin: 0 0 16px; font-size: 16px; line-height: 1.62; color: rgba(246, 240, 228, 0.82); }
+  .why__pillars { display: grid; gap: 14px; }
+  .pillar { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(246, 240, 228, 0.02); }
+  .pillar b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; }
+  .pillar h4 { margin: 0 0 8px; font-size: 18px; }
+  .pillar p { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246, 240, 228, 0.68); }
+
+  /* development stages */
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 30px 0 0; }
+  .stage img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #0f1230;
+  }
+  .stage b { display: block; margin-top: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
+  .stage h4 { margin: 8px 0 6px; font-size: 17px; }
+  .stage p { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(246, 240, 228, 0.72); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 30px 0 0; }
+  .stat { padding: 22px; border-radius: 18px; background: #151833; border: 1px solid var(--line); }
+  .stat b { display: block; font-size: 34px; line-height: 1; letter-spacing: -0.03em; color: var(--lime); }
+  .stat span { display: block; margin-top: 10px; font-size: 14px; color: rgba(246, 240, 228, 0.72); }
+  .stat i { display: block; font-style: normal; font-family: var(--mono); font-size: 11px; opacity: 0.45; margin-top: 6px; }
+
+  /* ai workflow */
+  .ratio { display: flex; height: 16px; border-radius: 999px; overflow: hidden; margin: 26px 0 10px; border: 1px solid var(--line); }
+  .ratio i { display: block; background: var(--lime); }
+  .ratio span { display: block; background: var(--blue); }
+  .ratio__key { display: flex; gap: 26px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; opacity: 0.65; }
+  .ratio__key em { font-style: normal; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 30px 0 0; }
+  .duo > div { padding: 24px 26px; border-radius: 20px; background: #151833; border: 1px solid var(--line); }
+  .duo h3 { margin: 0 0 4px; font-size: 20px; }
+  .duo .pct { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--lime); }
+  .duo p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgba(246, 240, 228, 0.76); }
+
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 0 0; }
+  .loop div { padding: 16px; border-radius: 14px; border: 1px solid var(--line); }
+  .loop b { display: block; font-family: var(--mono); font-size: 10px; color: var(--lime); margin-bottom: 8px; }
+  .loop h4 { margin: 0 0 4px; font-size: 15px; }
+  .loop p { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(246, 240, 228, 0.66); }
+  .loop__end { grid-column: 1 / -1; margin-top: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+
+  .placeholder {
+    margin: 18px 0 0;
+    padding: 34px 24px;
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+  }
+
+  /* reflection */
+  .refl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 0; }
+  .refl > div { padding: 24px 26px; border-radius: 20px; background: #151833; border: 1px solid var(--line); }
+  .refl h3 { margin: 0 0 14px; font-size: 19px; }
+  .refl ul { margin: 0; padding-left: 18px; }
+  .refl li { margin-bottom: 10px; font-size: 15px; line-height: 1.55; color: rgba(246, 240, 228, 0.76); }
+  .refl li b { color: var(--paper); }
+
+  .close { padding: 92px 0 96px; }
+  .close__shot {
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+  .close__shot img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .close h2 { margin: 0; font-size: clamp(40px, 6vw, 88px); letter-spacing: -0.04em; line-height: 0.98; }
+  .close h2 em { font-family: var(--serif); font-weight: 400; font-style: italic; }
+  .close p { margin: 22px 0 0; font-size: 18px; opacity: 0.75; }
+  .close .zh { font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .six, .elements, .stages, .stats, .steps4, .goals, .duo, .refl, .why { grid-template-columns: 1fr; }
+    .why { gap: 30px; margin-top: 40px; }
+    .loop { grid-template-columns: 1fr 1fr; }
+    .hero__shot { margin-top: 30px; }
+    .close { padding: 56px 0 64px; }
+  }
+</style>
 </head>
 <body>
 
@@ -15,138 +234,362 @@
       <a href="../ideation/">Ideation</a>
       <a href="../visual-journey/">Visual Journey</a>
       <a href="../project/">Project</a>
-      <a href="../presentation/" aria-current="page">Presentation</a>
+      <a href="../presentation/">Presentation</a>
     </div>
-    <a class="nav__cta" href="../contact/">let’s talk ↗</a>
+    <a class="nav__cta" href="../about/">about ↗</a>
   </nav>
-
-  <header class="hero">
-    <div class="eyebrow">( 04 — individual presentation )</div>
-    <h1>Run, <em>little one!</em></h1>
-    <p class="lede">A five-minute project direction presentation: a 3D low-poly fairy-tale chase demo, produced with AI-assisted modelling and a clearly scoped pipeline.</p>
-    <dl class="meta">
-      <div><dt>format</dt><dd>6 slides · 5 minutes</dd></div>
-      <div><dt>engine</dt><dd>Unreal Engine 5 · Blueprint</dd></div>
-      <div><dt>assist</dt><dd>AI-assisted production</dd></div>
-      <div><dt>year</dt><dd>2026</dd></div>
-    </dl>
-  </header>
-
-  <section class="chapter" style="border-top:none;padding-top:0">
-    <div class="slides">
-      <article class="slide">
-        <b>01</b>
-        <div>
-          <h3>Title + idea</h3>
-          <ul>
-            <li>A 3D low-poly fairy-tale chase parkour demo. The player enters a fairy-tale world and is chased by a wolf.</li>
-            <li>Core actions: automatic running, lane switching, jumping, sliding and obstacle avoidance.</li>
-            <li>Goal: a simple playable demo with start, chase, failure, restart and ending flow.</li>
-            <li>Production: Unreal Engine 5, with AI-assisted generation for low-poly assets, environments and prop variations. AI support also covers rigging, interaction logic and related technical tasks.</li>
-            <li>Art direction: low-poly fairy tale, natural environments, a warm and readable world.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="slide">
-        <b>02</b>
-        <div>
-          <h3>Inspiration</h3>
-          <ul>
-            <li>Story: <em>The Three Little Pigs</em> and <em>Little Red Riding Hood</em>.</li>
-            <li>Visual references: Nintendo-style low-poly worlds, <em>The Legend of Zelda</em>, <em>Animal Crossing</em>.</li>
-            <li>Gameplay: <em>Temple Run</em> and <em>Subway Surfers</em> — simple to understand, still challenging.</li>
-            <li>Environment elements: trees, grass, flowers, animals, brick houses, forest paths, rural buildings.</li>
-            <li>Design purpose: familiar fairy-tale symbols immediately communicate the world, the goal and the chase relationship.</li>
-          </ul>
-          <div class="grid-3" style="margin-top:20px">
-            <figure><img src="../media/ref-mario.png" alt="Low-poly exploration world reference"><figcaption>Low-poly exploration world</figcaption></figure>
-            <figure><img src="../media/ref-ac.png" alt="Warm character-driven world reference"><figcaption>Warm character-driven world</figcaption></figure>
-            <figure><img src="../media/ref-run.png" alt="Fast endless-runner rhythm reference"><figcaption>Fast endless-runner rhythm</figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="slide">
-        <b>03</b>
-        <div>
-          <h3>Creative motivation</h3>
-          <ul>
-            <li>With no previous game development experience, I want to learn the full production process through one clearly scoped demo.</li>
-            <li>Scope: one main character, one pursuer, one core route, and a complete start-to-end flow.</li>
-            <li>Learning focus: game art, level design, animation, interaction and packaging.</li>
-            <li>AI assistance reduces modelling time and technical barriers; human control stays responsible for selection, visual consistency and final quality.</li>
-            <li>Priority: complete and playable first, then refine visual details.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="slide">
-        <b>04</b>
-        <div>
-          <h3>Artistic plan — chase parkour in a fairy-tale forest</h3>
-          <ul>
-            <li>Direction: low-poly, fairy-tale, toy-like, handcrafted, warm and readable.</li>
-            <li>Environment: forests, grass, flowers, animals, wooden cabins, brick houses, natural paths.</li>
-            <li>Player and wolf stay distinct through silhouette, colour and movement.</li>
-            <li>Level rhythm: calm introduction → chase begins → obstacles increase → short pause → final escape.</li>
-            <li>Interface: start screen, control prompts, failure screen, final result screen.</li>
-            <li>Complete demo: tutorial, one level, failure reset, finish result, ending screen.</li>
-            <li>Future expansion: coins unlock characters, each with a different parkour skill.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="slide">
-        <b>05</b>
-        <div>
-          <h3>Tools and production</h3>
-          <ul>
-            <li>Unreal Engine 5 is the core production environment; Blueprints hold the parkour and chase logic.</li>
-            <li>AI-assisted model generation: low-poly bases, environment elements, props, material directions.</li>
-            <li>Blender refinement: proportion, structure, topology, texture adjustments.</li>
-            <li>Order: greybox → parkour system → chase system → AI modelling → environment → lighting → animation → testing.</li>
-            <li>Interface in Figma: start, tutorial, failure and completion screens.</li>
-            <li>Human responsibility: visual consistency, model quality, level pacing, asset checks.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="slide">
-        <b>06</b>
-        <div>
-          <h3>Core questions</h3>
-          <p class="pull">Can I reduce the emphasis on visual presentation in order to prioritise interaction?</p>
-          <p class="pull">Can I use existing assets — free and open-source models, rigged characters, animations — and still produce one coherent world?</p>
-          <p style="margin-top:16px">I would also appreciate any suggestions from the teacher regarding this project.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="chapter__head" style="margin-top:56px">
-      <div class="eyebrow">ai-assisted flow</div>
-      <div>
-        <h2>Eight steps, one loop</h2>
-      </div>
-    </div>
-    <div class="flow">
-      <div><b>01</b>Story &amp; references</div>
-      <div><b>02</b>Greybox level</div>
-      <div><b>03</b>AI model generation</div>
-      <div><b>04</b>Blender cleanup</div>
-      <div><b>05</b>UE5 assembly</div>
-      <div><b>06</b>Blueprints chase</div>
-      <div><b>07</b>Lighting &amp; UI</div>
-      <div><b>08</b>Test &amp; package</div>
-    </div>
-  </section>
 </div>
 
-<section class="band">
-  <div class="wrap">
-    <h2>The log behind the <em>slides.</em></h2>
-    <a class="mail" href="../visual-journey/">Read the visual journey ↗</a>
+<header class="wrap hero">
+  <p class="eyebrow">( 04 — presentation · five minutes )</p>
+  <h1>Run, <em>little one!</em></h1>
+  <p class="lede">A little runner in a big fantasy world. One website, one game, one workflow: what I made, how it plays, and how an agent and I built it — five minutes, told in the order I would say it.</p>
+  <span class="zh">一个变小的人在巨大的奇幻世界里奔跑。一页讲完：网站、游戏、玩法、过程、AI 工作流与反思。</span>
+
+  <dl class="meta">
+    <div><dt>Project</dt><dd>Run, Little One!</dd></div>
+    <div><dt>Type</dt><dd>Third-person fantasy parkour</dd></div>
+    <div><dt>Engine</dt><dd>Unreal Engine 5.6</dd></div>
+    <div><dt>Course</dt><dd>AIM 3193 · Generative AI Workflow</dd></div>
+  </dl>
+
+  <ul class="run">
+    <li><a href="#s01">01 Website 1:00</a></li>
+    <li><a href="#s02">02 Project 0:45</a></li>
+    <li><a href="#s03">03 Demo 0:45</a></li>
+    <li><a href="#s04">04 Development 1:00</a></li>
+    <li><a href="#s05">05 AI workflow 1:00</a></li>
+    <li><a href="#s06">06 Reflection 0:30</a></li>
+  </ul>
+</header>
+
+<figure class="wrap hero__shot">
+  <img src="../media/journey/s3-e-street.webp" alt="In-game view: a tiny runner running down a lantern-lit village street, with coin and distance counters on screen.">
+</figure>
+
+<section class="chapter wrap" id="s01">
+  <div class="chapter__head">
+    <div><p class="eyebrow">01 · website · 1:00</p></div>
+    <div>
+      <h2>Six sections, one <em>workflow</em>.</h2>
+    </div>
   </div>
+
+  <div class="prose" style="margin-top:26px">
+    <p>This website documents my creative process, from collecting inspiration and exploring visual styles to developing and presenting my final game project.</p>
+    <p>It is organized into six sections, showing how my ideas evolved into a finished interactive experience.</p>
+    <span class="zh">这个网站记录了我的完整创作过程，从收集灵感、探索视觉风格，到开发并展示最终游戏项目。网站分为六个部分，呈现我的想法如何逐步发展为最终的互动作品。</span>
+  </div>
+
+  <div class="six">
+    <div class="card">
+      <img src="../media/pres/home.jpg" alt="Screenshot of the website homepage.">
+      <div>
+        <h3>Homepage</h3>
+        <p>An introduction to my creative identity, interests, and portfolio.</p>
+        <span class="zh">展示创作身份、兴趣与作品。</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="../media/pres/ideation.jpg" alt="Screenshot of the ideation page.">
+      <div>
+        <h3>Ideation</h3>
+        <p>Exploring initial concepts, visual references, and gameplay inspirations.</p>
+        <span class="zh">探索初始概念、视觉参考与玩法灵感。</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="../media/pres/visual-journey.jpg" alt="Screenshot of the visual journey page.">
+      <div>
+        <h3>Visual Journey</h3>
+        <p>Documenting visual experiments, development iterations, and problem-solving.</p>
+        <span class="zh">记录视觉实验、开发迭代与解决问题。</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="../media/pres/project.jpg" alt="Screenshot of the project page.">
+      <div>
+        <h3>Project</h3>
+        <p>Presenting my final game, its concept, gameplay, and technical features.</p>
+        <span class="zh">展示最终游戏、设计理念、玩法与技术。</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="../media/pres/presentation.jpg" alt="Screenshot of this presentation page.">
+      <div>
+        <h3>Presentation</h3>
+        <p>Bringing together the project introduction, gameplay demo, and development reflection.</p>
+        <span class="zh">整合项目介绍、实机演示与开发反思。</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="../media/pres/about.jpg" alt="Screenshot of the about page.">
+      <div>
+        <h3>About</h3>
+        <p>Sharing additional information about the creator and the project.</p>
+        <span class="zh">介绍创作者与项目相关信息。</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin:44px 0 0;font-size:19px;letter-spacing:-0.01em">How the site was made</h3>
+  <div class="flow">
+    <div><b>01 inspiration research</b>References from Motion Sites, Pinterest and Framer.</div>
+    <div><b>02 ai analysis</b>AI inspects live previews, breaks layout and motion into prompts.</div>
+    <div><b>03 style integration</b>The parts I liked, combined into one direction.</div>
+    <div><b>04 ai-assisted build</b>AI assembles the pages; I refine through previews.</div>
+  </div>
+  <span class="zh">在 Motion Sites、Pinterest、Framer 找参考 → 让 AI 抓实时预览、拆解布局与动效并转成提示词 → 整合成统一方向 → 由 AI 组装页面，我反复预览修正。</span>
+
+  <p class="note"><b>speaker note</b> — I started by collecting inspiration from Motion Sites, Pinterest, and Framer. Then I used AI to inspect live previews, analyse their layouts and motion, and turn that into actionable prompts. After combining the styles I liked, I used AI to assemble the site and refined it through live previews.</p>
+</section>
+
+<section class="chapter wrap" id="s02">
+  <div class="chapter__head">
+    <div><p class="eyebrow">02 · project · 0:45</p></div>
+    <div>
+      <h2>The game: a runner in a <em>big world</em>.</h2>
+    </div>
+  </div>
+
+  <figure class="wide16" style="margin-top:26px">
+    <img src="../media/journey/s3-a-village.webp" alt="The bright fantasy village environment built for the game, seen as a level set.">
+    <figcaption>the village set — the game takes place on wooden walkways and rooftops above it</figcaption>
+  </figure>
+
+  <div class="prose" style="margin-top:30px">
+    <p><strong>Run, Little One!</strong> is a third-person fantasy parkour game developed using Unreal Engine 5.6. The game takes place in a bright and magical village. A group of characters accidentally enter this unfamiliar fantasy world and mysteriously become tiny.</p>
+    <p>To find their way home, they must keep running and jumping across wooden pathways and rooftops, collecting coins along the way. The game aims to create a light-hearted and accessible experience through simple parkour gameplay, colourful environments, and character collection.</p>
+    <span class="zh">《Run, Little One!》是一款用 UE5.6 开发的第三人称奇幻跑酷游戏。故事发生在一个明亮奇幻的村庄：一群角色误入这个陌生的异世界并神秘变小。为了回家，他们必须不断奔跑、在木质栈道和屋顶之间跳跃，沿途收集金币。游戏用简单的跑酷、鲜艳的环境和角色收集，做出轻松、容易上手的体验。</span>
+  </div>
+
+  <div class="why">
+    <div class="why__text">
+      <p class="eyebrow">why this game</p>
+      <h3>A small character, a <em>big adventure</em>.</h3>
+      <p>I wanted to make something small, light and playful: a fantasy world with no threat in it, where running and jumping are the whole language. Putting tiny characters into a bright village turns ordinary wooden walkways and rooftops into places worth exploring.</p>
+      <p>I also did not want the game to stop at one run. Coins, character unlocks and a progression system give the player a reason to come back, run further, and see who else is lost in this world.</p>
+      <p>On the development side it was a test of reach: how far can a basic Unreal template be pushed once gameplay, UI, character systems and saved data have to agree with each other — with AI taking the repetitive parts.</p>
+      <span class="zh">做这款游戏，一半是想做一个轻松的小世界：奇幻、没有威胁，跑和跳就是全部语言；把角色缩小放进明亮村庄，普通的木栈道和屋顶就变成了值得探索的地方。另一半是开发上的野心：一个基础模板能被推进到什么程度，玩法、界面、角色与存档能不能连成一体，重复的部分交给 AI。</span>
+    </div>
+    <div class="why__pillars">
+      <div class="pillar"><b>01 · creativity</b><h4>A world from a tiny perspective</h4><p>A bright fantasy village seen from knee height. Nothing is hostile; everything is climbable.<span class="zh">以渺小视角看奇幻村庄，一切可攀可跑。</span></p></div>
+      <div class="pillar"><b>02 · experience</b><h4>Simple parkour, real rewards</h4><p>Coins, unlocks and progress, so a run that ends still leaves you with something.<span class="zh">金币、解锁与成长，让每次奔跑都有所得。</span></p></div>
+      <div class="pillar"><b>03 · exploration</b><h4>Learning to build a game</h4><p>Using the project to practise AI-assisted development across gameplay, UI and data.<span class="zh">借这个项目练习 AI 辅助开发，打通玩法、界面与数据。</span></p></div>
+    </div>
+  </div>
+
+  <div class="goals">
+    <div class="goal"><b>goal 01</b><h4>Simple gameplay</h4><p>Easy to understand and quick to play.<span class="zh">简单直观，快速上手。</span></p></div>
+    <div class="goal"><b>goal 02</b><h4>Rewarding progress</h4><p>Collect coins and build progress.<span class="zh">收集金币，积累成长。</span></p></div>
+    <div class="goal"><b>goal 03</b><h4>Character collection</h4><p>Unlock and choose different runners.<span class="zh">解锁并选择不同角色。</span></p></div>
+    <div class="goal"><b>goal 04</b><h4>Complete game loop</h4><p>Connect menus, shop, gameplay, and results.<span class="zh">建立完整游戏流程。</span></p></div>
+  </div>
+
+  <div class="elements">
+    <div class="element">
+      <figure><img src="../media/journey/s2-b-run.webp" alt="The running animation of the player character in Unreal Engine."></figure>
+      <h4><span>01</span>Run &amp; jump</h4>
+      <p>Move through the environment and jump across platforms.</p>
+      <span class="zh">在场景中移动并跨越平台。</span>
+    </div>
+    <div class="element">
+      <figure><img src="../media/journey/s3-d-gameover.webp" alt="Game over screen showing coins collected, distance run and the high score."></figure>
+      <h4><span>02</span>Collect coins</h4>
+      <p>Gather coins during each run and accumulate rewards.</p>
+      <span class="zh">每局收集金币，跨局累积。</span>
+    </div>
+    <div class="element">
+      <figure><img src="../media/journey/s4-b-shop.webp" alt="Character shop with four runner cards and their prices."></figure>
+      <h4><span>03</span>Unlock characters</h4>
+      <p>Spend saved coins to unlock and select different characters.</p>
+      <span class="zh">用累计金币购买并选择不同角色。</span>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wrap" id="s03">
+  <div class="chapter__head">
+    <div><p class="eyebrow">03 · demo · 0:45</p></div>
+    <div>
+      <h2>Now, the <em>actual game</em>.</h2>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px">
+    <p>Players start from the main menu, enter the parkour level, collect coins, and try to run further. When the run ends the game shows the coins collected, the distance and the high score; players return to the menu and visit the shop to unlock new characters.</p>
+    <span class="zh">从主菜单进入跑酷关卡，途中收集金币、挑战更远的距离。结算页显示本局金币、距离与最高记录，回到主菜单后可进商店解锁新角色。</span>
+  </div>
+
+  <div class="demo">
+    <div class="demo__frame">
+      <img src="../media/journey/s4-a-menu-final.webp" alt="Main menu of Run, Little One! with Play, Shop and Quit over the village gate.">
+      <span class="demo__tag">live demo</span>
+    </div>
+    <div class="steps4">
+      <div class="step4"><b>01</b><h4>Main menu</h4><p>PLAY, SHOP, QUIT over the village gate.</p></div>
+      <div class="step4"><b>02</b><h4>Gameplay</h4><p>Third-person movement, jumping, coins on the track.</p></div>
+      <div class="step4"><b>03</b><h4>Game over</h4><p>Coins, distance, high score, then back to the menu.</p></div>
+      <div class="step4"><b>04</b><h4>Character shop</h4><p>Live portraits, prices, buy, equip, select.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wrap" id="s04">
+  <div class="chapter__head">
+    <div><p class="eyebrow">04 · development · 1:00</p></div>
+    <div>
+      <h2>From a template to <em>a game</em>.</h2>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px">
+    <p>The project is built on the Unreal Engine Third Person Blueprint Template. I built the core parkour systems myself: movement (forward, jumping and side jump, rolling), collision, and the character death system.</p>
+    <p>On top of that I expanded the experience: a coin system, an environment that fits the world, and the interface.</p>
+    <span class="zh">项目基于 UE 的第三人称蓝图模板。我完成了基本的跑酷系统：动作系统（前进、跳跃与侧跳、翻滚），以及碰撞与角色死亡系统。并做了些扩展：金币系统、更符合世界观的环境系统与 UI 界面。</span>
+  </div>
+
+  <div class="stages">
+    <div class="stage">
+      <img src="../media/journey/s1-a-floor-bp.webp" alt="Blueprint view of the first floor segment with a spawn point.">
+      <b>stage 01</b>
+      <h4>Foundation</h4>
+      <p>Starting with the template, establishing the level and the core experience.<span class="zh">从模板开始，建立基础关卡与核心体验。</span></p>
+    </div>
+    <div class="stage">
+      <img src="../media/journey/s4-c-character.webp" alt="Blueprint event graph for jump, landing, side movement and roll.">
+      <b>stage 02</b>
+      <h4>Movement</h4>
+      <p>Character movement, jumping, and the interaction between player and environment.<span class="zh">角色移动、跳跃以及玩家与环境的互动。</span></p>
+    </div>
+    <div class="stage">
+      <img src="../media/journey/s3-d-gameover.webp" alt="Result screen with coin, distance and high score.">
+      <b>stage 03</b>
+      <h4>Systems</h4>
+      <p>Coin collection, progression, scoring and game-state management.<span class="zh">金币、成长、分数与游戏状态管理。</span></p>
+    </div>
+    <div class="stage">
+      <img src="../media/journey/s4-b-shop.webp" alt="Character shop with live 3D portraits and prices.">
+      <b>stage 04</b>
+      <h4>Content</h4>
+      <p>Main menu, shop, UI, audio, and fixing issues through testing.<span class="zh">主菜单、商店、UI、音频，以及测试修错。</span></p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>game maps</span><i>home · shop · level</i></div>
+    <div class="stat"><b>4</b><span>characters</span><i>one pawn class each</i></div>
+    <div class="stat"><b>26</b><span>C++ files</span><i>custom source</i></div>
+    <div class="stat"><b>~1,800</b><span>lines of code</span><i>written with an agent</i></div>
+  </div>
+
+  <div class="goals" style="margin-top:22px">
+    <div class="goal"><b>c++ &amp; slate</b><h4>Code-driven interface</h4><p>The main menu and shop are Slate widgets drawn in C++ on a fixed 1920 × 1080 canvas.<span class="zh">主菜单与商店是 C++ 里的 Slate 界面，按 1920×1080 固定布局。</span></p></div>
+    <div class="goal"><b>save system</b><h4>Persistent progress</h4><p>One save slot keeps coins and character ownership between runs.<span class="zh">存档保存金币与角色解锁状态。</span></p></div>
+    <div class="goal"><b>character switching</b><h4>Swap the pawn</h4><p>Choosing a runner replaces the Pawn class, not a mesh.<span class="zh">换角色是整只 Pawn 替换，不是换网格。</span></p></div>
+    <div class="goal"><b>scene capture</b><h4>Live 3D portraits</h4><p>Shop previews are rendered with SceneCapture2D, so the card shows the character you will run.<span class="zh">商店头像用 SceneCapture2D 实时渲染。</span></p></div>
+  </div>
+</section>
+
+<section class="chapter wrap" id="s05">
+  <div class="chapter__head">
+    <div><p class="eyebrow">05 · ai workflow · 1:00</p></div>
+    <div>
+      <h2>Ninety percent conversation, <em>ten percent agent</em>.</h2>
+    </div>
+  </div>
+
+  <div class="ratio" role="img" aria-label="90 percent conversational development, 10 percent agent-based development">
+    <i style="width:90%"></i><span style="width:10%"></span>
+  </div>
+  <div class="ratio__key"><span><em style="background:var(--lime)"></em>conversational · 90%</span><span><em style="background:var(--blue)"></em>agent-based · 10%</span></div>
+  <span class="zh">这是对我自己工作方式的概括，不是自动统计出来的精确数据。</span>
+
+  <div class="duo">
+    <div>
+      <span class="pct">A · 90%</span>
+      <h3>Conversational development</h3>
+      <p>I describe an idea or a problem; AI suggests a possible solution; I implement it by hand in Blueprint or C++ and test it in the project. If it works I continue; if it fails I describe the failure and ask for another approach. After five unsuccessful attempts I look for existing tutorials or reconsider the feature.</p>
+      <span class="zh">我提想法或问题，AI 给方案，我手动用蓝图或 C++ 实现，然后在项目里测。成功就继续，失败就把现象讲清楚追问新方案；五轮以上还不行就找教程，或者重新考虑这个功能。</span>
+    </div>
+    <div>
+      <span class="pct">B · 10%</span>
+      <h3>Agent-based development</h3>
+      <p>For some tasks I gave an agent a goal and visual references instead of step-by-step instructions. It could inspect the project, modify files, run operations and complete multi-step work. I still reviewed and tested everything afterwards.</p>
+      <span class="zh">部分任务我直接给目标和视觉参考，让 agent 检查项目、改文件、执行操作，一次完成多步。结果我仍然自己检查和测试。</span>
+    </div>
+  </div>
+
+  <h3 style="margin:44px 0 0;font-size:19px">The conversational loop</h3>
+  <div class="loop">
+    <div><b>01</b><h4>Idea</h4><p>Describe the feature or the problem.</p></div>
+    <div><b>02</b><h4>AI suggestion</h4><p>Receive an implementation approach.</p></div>
+    <div><b>03</b><h4>Manual build</h4><p>Build the Blueprint or write the code.</p></div>
+    <div><b>04</b><h4>Testing</h4><p>Test the feature in Unreal Engine.</p></div>
+    <div><b>05</b><h4>Iteration</h4><p>Debug, ask again, or find an alternative.</p></div>
+    <p class="loop__end">repeat until the result is verified</p>
+  </div>
+
+  <h3 style="margin:44px 0 0;font-size:19px">An example — random obstacle generation</h3>
+  <div class="steps4">
+    <div class="step4"><b>01</b><h4>Define the idea</h4><p>I wanted to explore random obstacles in the parkour environment.</p></div>
+    <div class="step4"><b>02</b><h4>Ask for a solution</h4><p>AI suggested a Blueprint structure and generation logic.</p></div>
+    <div class="step4"><b>03</b><h4>Build and test</h4><p>I built the Blueprint by hand and tested it in the engine.</p></div>
+    <div class="step4"><b>04</b><h4>Evaluate and iterate</h4><p>I reported what broke and explored alternatives.</p></div>
+  </div>
+  <span class="zh">示例：提出“随机障碍物生成”的想法 → AI 给蓝图结构与生成逻辑 → 我手动搭建并在 UE 里测试 → 检查结果、反馈问题、必要时换方案。</span>
+  <p class="note"><b>accuracy</b> — random obstacle generation is an experiment I explored with AI. It is not a shipped feature of the final game; the parkour level still runs on the template's original blueprint logic.</p>
+
+  <div class="placeholder">
+    Image slots — two real screenshots: an AI conversation used for this feature, and the Blueprint built from it.
+    <br>待补充：该功能的 AI 对话截图与对应蓝图截图；补齐前不放生成图或臆造截图。
+  </div>
+</section>
+
+<section class="chapter wrap" id="s06">
+  <div class="chapter__head">
+    <div><p class="eyebrow">06 · reflection · 0:30</p></div>
+    <div>
+      <h2>What <em>changed</em>.</h2>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:26px">
+    <p>This course taught me that generative AI is more than a code-generation tool; it can also be a development partner. Through this project I learned to turn ideas into working features by combining AI conversations, manual implementation and testing.</p>
+    <p>I also hit UI scaling and compilation problems. Those taught me the same thing from another side: AI-generated solutions still need human judgement and verification.</p>
+    <span class="zh">这门课让我看到，生成式 AI 不只是代码工具，也可以是开发伙伴。这个项目里我学会了把想法变成能跑的功能：对话、手动实现、测试三件事轮流做。UI 缩放和编译错误也让我明白，AI 给的方案仍然需要人来判断和验证。</span>
+  </div>
+
+  <div class="refl">
+    <div>
+      <h3>What I learned</h3>
+      <ul>
+        <li><b>AI collaboration</b> — learning to describe a problem precisely enough to get a useful answer.</li>
+        <li><b>Problem solving</b> — testing, debugging, and knowing when to find an alternative.</li>
+        <li><b>Technical understanding</b> — Blueprint, C++ and Slate UI, from the inside.</li>
+      </ul>
+      <span class="zh">有效描述问题；用测试、调试和替代方案解决问题；真正理解蓝图、C++ 与 Slate UI。</span>
+    </div>
+    <div>
+      <h3>Future direction</h3>
+      <ul>
+        <li><b>Gameplay refinement</b> — pacing and the overall experience.</li>
+        <li><b>Better AI workflows</b> — more agent-based development, less repetition.</li>
+        <li><b>Further learning</b> — stronger technical and game design skills.</li>
+      </ul>
+      <span class="zh">打磨节奏与整体体验；探索更高效的 agent 工作流；继续提升技术与游戏设计能力。</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap close">
+  <div class="close__shot">
+    <img src="../media/journey/s3-e-street.webp" alt="The village street again, at a wider crop, as the closing image.">
+  </div>
+  <h2>Thank <em>you!</em></h2>
+  <p>Keep running. Keep exploring.</p>
+  <p style="font-size:14px;opacity:.55;margin-top:10px">Run, Little One! · Unreal Engine 5.6 · AIM 3193</p>
+  <span class="zh">感谢聆听。以上是我的项目展示。</span>
 </section>
 
 <footer class="footer">
@@ -158,10 +601,12 @@
         <a href="../visual-journey/">Visual Journey</a>
         <a href="../project/">Project</a>
         <a href="../presentation/">Presentation</a>
+        <a href="../about/">About</a>
       </div>
       <div>
         <h4>elsewhere</h4>
         <a href="https://github.com/MrKOKO1880" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener">Discord</a>
         <a href="mailto:zyk1880@gmail.com">Email</a>
       </div>
       <div>
