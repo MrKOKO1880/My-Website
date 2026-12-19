@@ -46,14 +46,13 @@
       </div>
     </div>
     <div class="video-frame">
-      <video id="gameplay-video" controls playsinline preload="metadata" poster="./assets/gameplay.webp" aria-label="Gameplay video for Run, Little One!">
-        <source src="./assets/run-little-one-gameplay-part00.mp4" type="video/mp4">
-      </video>
+      <video id="gameplay-video" controls playsinline preload="metadata" poster="./assets/gameplay.webp" src="./assets/run-little-one-gameplay-part00.mp4" aria-label="Gameplay video for Run, Little One!"></video>
       <div class="video-caption">
         <span>Gameplay video · P3 Interactive Game</span>
         <span id="video-part-label">1280 × 720 · Part 1 / 10</span>
       </div>
     </div>
+    <button id="video-next" type="button" style="display:none;margin-top:14px;padding:10px 20px;border-radius:999px;border:0;background:#2b36f2;color:#fff;font-weight:700;cursor:pointer">▶ Play next part</button>
   </section>
 
   <section class="chapter">
@@ -246,16 +245,48 @@
       './assets/run-little-one-gameplay-part09.mp4'
     ];
     var index = 0;
-    var source = video.querySelector('source');
-    video.addEventListener('ended', function () {
-      if (index >= parts.length - 1 || !source) return;
-      index += 1;
-      source.src = parts[index];
-      video.load();
+    var nextButton = document.getElementById('video-next');
+    var advancing = false;
+
+    function showNext(show) {
+      if (!nextButton) return;
+      nextButton.style.display = show ? 'inline-block' : 'none';
+    }
+
+    function setPart(i) {
+      index = i;
+      video.src = parts[i];
       label.textContent = '1280 × 720 · Part ' + (index + 1) + ' / ' + parts.length;
+      video.load();
+    }
+
+    function playPart(i) {
+      setPart(i);
       var promise = video.play();
-      if (promise && promise.catch) promise.catch(function () {});
-    });
+      if (promise && promise.catch) {
+        promise.catch(function () { showNext(true); });
+      }
+    }
+
+    function advance() {
+      if (advancing) return;
+      if (index >= parts.length - 1) { showNext(false); return; }
+      advancing = true;
+      playPart(index + 1);
+      setTimeout(function () { advancing = false; }, 600);
+    }
+
+    if (nextButton) {
+      nextButton.addEventListener('click', function () {
+        showNext(false);
+        var promise = video.play();
+        if (promise && promise.catch) promise.catch(function () { showNext(true); });
+      });
+    }
+    video.addEventListener('ended', advance);
+    video.addEventListener('error', function () { showNext(index < parts.length - 1); });
+    video.addEventListener('playing', function () { showNext(false); });
+    setInterval(function () { if (video.ended) advance(); }, 500);
   })();
 </script>
 </body>
