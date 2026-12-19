@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run, Little One! — Crusoe Zhao</title>
+<meta name="description" content="Run, Little One! — a low-poly lane runner built in Unreal Engine 5.6 with Blueprint, C++ and Slate, developed in collaboration with DeepSeek Harness.">
+<link rel="stylesheet" href="../../pages.css">
+<link rel="stylesheet" href="./project.css">
+</head>
+<body id="top">
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav__logo" href="../../"><i>Crusoe</i></a>
+    <div class="nav__links">
+      <a href="../../ideation/">Ideation</a>
+      <a href="../../visual-journey/">Visual Journey</a>
+      <a href="../../project/" aria-current="page">Project</a>
+      <a href="../../presentation/">Presentation</a>
+    </div>
+    <a class="nav__cta" href="../../about/">about ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">( 01 — interactive game · 2026 )</div>
+    <h1>Run, <em>Little One!</em></h1>
+    <p class="lede">A bright low-poly lane runner where every fall still leaves you a little richer. Built in Unreal Engine 5.6 from a Blueprint parkour core, with a persistent coin economy and a character shop wrapped around it.</p>
+    <dl class="meta">
+      <div><dt>pathway</dt><dd>P3 · Interactive Game</dd></div>
+      <div><dt>medium</dt><dd>Unreal Engine 5.6</dd></div>
+      <div><dt>role</dt><dd>Design · Blueprint · UI &amp; systems</dd></div>
+      <div><dt>ai collaborator</dt><dd>DeepSeek Harness</dd></div>
+      <div><dt>year</dt><dd>2026</dd></div>
+    </dl>
+  </header>
+
+  <section class="chapter" style="border-top:none;padding-top:0">
+    <div class="chapter__head">
+      <div class="eyebrow">watch the run</div>
+      <div>
+        <h2>A run in <em>thirty seconds.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p>The player, the village, and the loop that keeps the next attempt close.</p>
+        </div>
+      </div>
+    </div>
+    <div class="video-frame">
+      <video id="gameplay-video" controls playsinline preload="metadata" poster="./assets/gameplay.webp" aria-label="Gameplay video for Run, Little One!">
+        <source src="./assets/run-little-one-gameplay-part00.mp4" type="video/mp4">
+      </video>
+      <div class="video-caption">
+        <span>Gameplay video · P3 Interactive Game</span>
+        <span id="video-part-label">1280 × 720 · Part 1 / 10</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__head">
+      <div class="eyebrow">01 / concept</div>
+      <div>
+        <h2>A fairy-tale chase with a reason to <em>come back.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Run, Little One! began as a third-person parkour demo: one lane, jump, roll, obstacles, coins, a distance counter and a game-over screen. It opened directly into gameplay. There was no title flow, no sense of progress carried from one attempt to the next, and no shop.</p>
+          <p>The first request was simply to add a homepage. Playtesting turned that into a complete small loop — <strong>Play, run, collect, result, spend, equip, and Play again.</strong> Adding a place to spend coins made the falls feel less like an ending and more like an investment in the next run.</p>
+          <p>The world is a small, bright low-poly fantasy village: orange roofs, timber, stone paths and a gate that frames the opening screen. The interface and the village are meant to feel like one place, not a technical demo with menus bolted on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__head">
+      <div class="eyebrow">02 / the loop</div>
+      <div>
+        <h2>One loop, four <em>turns.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p>The core Blueprint gameplay stays intact: the lane, jump, roll, obstacle, coin and game-over logic is the original character and level. Everything added sits around it.</p>
+        </div>
+        <div class="flow">
+          <div><b>01</b>Home — Play, Shop, Quit</div>
+          <div><b>02</b>Run — collect coins, reach distance</div>
+          <div><b>03</b>Result — settle and add to the total</div>
+          <div><b>04</b>Shop — buy, choose, equip</div>
+        </div>
+        <div class="prose" style="margin-top:26px">
+          <p>Total coins persist in the <code>RunLittleOneProgress</code> save slot. At the end of a run the progression subsystem reads the run's Currency, adds it to the saved total and clears it so a retry cannot double-count. The shop's BUY and CHOOSE actions use the same subsystem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__head">
+      <div class="eyebrow">03 / images</div>
+      <div>
+        <h2>Three screens, one <em>village.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p>The title screen, the run, and the shop. Each shop portrait is captured at runtime from the real character mesh.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shots shots--2" style="margin-top:28px">
+      <figure class="wide">
+        <img src="./assets/gameplay.webp" alt="The lane-based parkour run in Run, Little One!" loading="lazy">
+        <figcaption>Fig. 01 — The run: three lanes, obstacles, coins and the original Dog runner.</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/homepage.webp" alt="The Run, Little One! title screen over the village gate" loading="lazy">
+        <figcaption>Fig. 02 — Title screen: custom logo, Play, Shop and Quit.</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/shop.webp" alt="The character shop with four portrait cards" loading="lazy">
+        <figcaption>Fig. 03 — Character shop: four cards, prices, ownership states and total coins.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__head">
+      <div class="eyebrow">04 / process</div>
+      <div>
+        <h2>What the agent built, and what I <em>judged.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p>This was a human–AI collaboration. The agent could implement and diagnose quickly; it could not decide whether the homepage felt right, whether the shop staging looked good, or whether the original Dog still felt playable. Those decisions stayed with me.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session session--dark" style="margin-top:30px">
+      <div class="session__top">
+        <h3>Human direction, AI implementation</h3>
+        <div class="tags"><span>DeepSeek Harness</span><span>Disclosed</span></div>
+      </div>
+      <div class="fields" style="margin-top:22px">
+        <div class="field">
+          <h4>my direction</h4>
+          <p>I set the brief, supplied the title artwork and music, played each build, rejected a dark homepage and a world-standing 3D shop, and required the original Dog to keep working.</p>
+        </div>
+        <div class="field">
+          <h4>DeepSeek Harness</h4>
+          <p>The coding agent read the Unreal project, wrote C++ and Slate code, created editor scripts, launched builds, inspected logs and screenshots, and diagnosed failures.</p>
+        </div>
+        <div class="field">
+          <h4>what stayed Blueprint</h4>
+          <p>The lane, jump, roll, obstacle, coin and game-over logic remains the original Blueprint character and level. Front-of-house screens are C++ Slate widgets, because Unreal's Python editor scripting exposed no supported way to build a UMG WidgetTree.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" style="margin-top:22px">
+      <div class="session__top">
+        <h3>The useful failures</h3>
+      </div>
+      <div class="fields" style="margin-top:22px">
+        <div class="field">
+          <h4>toolchain</h4>
+          <p>UnrealBuildTool rejected the installed MSVC 14.40 toolchain, so a local build-tool workaround and toolset entry were used to compile the C++ module.</p>
+        </div>
+        <div class="field">
+          <h4>character swap</h4>
+          <p>Replacing the character's parent class removed the Blueprint gameplay logic and ended runs immediately. The response was to keep the original Blueprint as the gameplay core and plan child Blueprints that only override mesh and pose assets.</p>
+        </div>
+        <div class="field">
+          <h4>what is next</h4>
+          <p>Purchase, ownership and selection are verified. The non-Dog models can appear in the shop and are selected, but full locomotion and animation parity for every runner is not complete yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__head">
+      <div class="eyebrow">05 / credits + AI</div>
+      <div>
+        <h2>Made with tools, judged by a <em>person.</em></h2>
+        <div class="prose" style="margin-top:24px">
+          <p><strong>Project:</strong> Yike Zhao (Crusoe Zhao) · <strong>Supervisor:</strong> Jiayang Huang · <strong>Course:</strong> AIM3193, 2026.</p>
+          <p><strong>Tools:</strong> Unreal Engine 5.6, Blueprint, C++ / Slate, DeepSeek Harness.</p>
+          <p><strong>Assets:</strong> The title artwork and music were supplied by the author. Character models and the village environment come from the Unreal Engine project assets; third-party assets remain under their respective licences.</p>
+          <p><strong>AI disclosure:</strong> DeepSeek Harness assisted with reading the project, writing code and scripts, diagnosing failures and drafting language. I set the direction, supplied art and audio, tested the builds, reviewed every claim and made the final decisions. I take responsibility for the result.</p>
+          <p>The full argument and evidence are in the accompanying essay, <em>Run, Little One!: An Endless Lane Runner as Artistic Research in Human-AI Collaboration</em>.</p>
+        </div>
+        <div class="links">
+          <a class="primary" href="../../project/">← back to all projects</a>
+          <a href="../../visual-journey/">visual journey ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Run, fall, <em>try again.</em></h2>
+    <a class="mail" href="mailto:zyk1880@gmail.com">zyk1880@gmail.com ↗</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h4>menu</h4>
+        <a href="../../ideation/">Ideation</a>
+        <a href="../../visual-journey/">Visual Journey</a>
+        <a href="../../project/">Project</a>
+        <a href="../../presentation/">Presentation</a>
+      </div>
+      <div>
+        <h4>elsewhere</h4>
+        <a href="https://github.com/MrKOKO1880" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:zyk1880@gmail.com">Email</a>
+      </div>
+      <div>
+        <h4>studio</h4>
+        <a href="../../contact/">Contact</a>
+        <a href="../../">Home</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Crusoe Zhao</span>
+      <span>Zhuhai, CN · 22.27° N</span>
+      <a href="#top" style="text-decoration:none">back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var video = document.getElementById('gameplay-video');
+    var label = document.getElementById('video-part-label');
+    if (!video || !label) return;
+    var parts = [
+      './assets/run-little-one-gameplay-part00.mp4',
+      './assets/run-little-one-gameplay-part01.mp4',
+      './assets/run-little-one-gameplay-part02.mp4',
+      './assets/run-little-one-gameplay-part03.mp4',
+      './assets/run-little-one-gameplay-part04.mp4',
+      './assets/run-little-one-gameplay-part05.mp4',
+      './assets/run-little-one-gameplay-part06.mp4',
+      './assets/run-little-one-gameplay-part07.mp4',
+      './assets/run-little-one-gameplay-part08.mp4',
+      './assets/run-little-one-gameplay-part09.mp4'
+    ];
+    var index = 0;
+    var source = video.querySelector('source');
+    video.addEventListener('ended', function () {
+      if (index >= parts.length - 1 || !source) return;
+      index += 1;
+      source.src = parts[index];
+      video.load();
+      label.textContent = '1280 × 720 · Part ' + (index + 1) + ' / ' + parts.length;
+      var promise = video.play();
+      if (promise && promise.catch) promise.catch(function () {});
+    });
+  })();
+</script>
+</body>
+</html>
